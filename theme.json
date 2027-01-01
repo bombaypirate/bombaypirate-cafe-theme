@@ -460,6 +460,20 @@
 			"postTypes": [
 				"page"
 			]
+		},
+		{
+			"name": "page-photos",
+			"title": "Photos pinboard",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "single-photos",
+			"title": "Single Photo",
+			"postTypes": [
+				"photos"
+			]
 		}
 	],
 	"templateParts": [

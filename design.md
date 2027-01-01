@@ -34,7 +34,7 @@ This file is the reference for anyone, human or AI, changing the theme. `theme.j
 | --- | --- | --- | --- |
 | Ink | `#241A14` | `ink` | Text, footer |
 | Brown | `#4B2F20` | `brown` | Form field underline |
-| Cork | `#7A4E32` | `cork` | Photo board |
+| Cork | `#7A4E32` | `cork` | Photo board, photo pages |
 | Kraft | `#D9BF94` | `kraft` | Archive pages, dotted rules |
 | Cream | `#F6EDDC` | `cream` | Posts and pages |
 | Paper white | `#FFFBF2` | `white` | Sheets laid on a colour |
@@ -44,7 +44,7 @@ This file is the reference for anyone, human or AI, changing the theme. `theme.j
 | Plum | `#6B2E3E` | `plum` | Behind Today's menu, button hover |
 | Enamel | `#77A19B` | `teal` | 404 only |
 
-Use ink text on cream, white, kraft, sunflower, rose and enamel. Use paper white or cream text on rust, plum and ink. Don't put rust text on sunflower, rose or enamel: it's too hard to read.
+Use ink text on cream, white, kraft, sunflower, rose and enamel. Use paper white or cream text on rust, plum, cork and ink. Don't put rust text on sunflower, rose or enamel: it's too hard to read.
 
 ## Spacing and layout
 
@@ -65,6 +65,8 @@ Use ink text on cream, white, kraft, sunflower, rose and enamel. Use paper white
 | Single Posts | `single.html` | Cream | Blog posts |
 | About | `page-about.html` | Rust, sunflower | A page with the slug `about`, or any page you pick it for |
 | Contact | `page-contact.html` | Sunflower | Any page you pick it for. The form is the page's own content |
+| Photos pinboard | `page-photos.html` | Cork | The page with the slug `photos`. Lists every entry in the Photos post type |
+| Single Photo | `single-photos.html` | Cork | One photo, uncropped, with its words underneath |
 | Page: 404 | `404.html` | Enamel | Missing pages |
 | All Archives | `archive.html` | Rose | Categories, tags and years |
 | Search Results | `search.html` | Kraft | Search |
@@ -102,6 +104,12 @@ Group .cafe-item .cafe-item--grinder
 - **Buttons**: one folded corner, top right.
 - **Chips**: category and year lists, class `chips`.
 - **Paper links**: Social Icons with labels on, class `paper-links`.
+
+### Pinboard
+
+The board lists the `photos` post type, which the site registers itself (the theme doesn't). Each pin is the photo's featured image, cropped square, with its title in Caveat Brush. Clicking opens the photo uncropped. That page shows the entry's own content, which already holds the picture, so it doesn't print the featured image again. Every photo needs both: a featured image for the board and the picture in its content. It shows 24 a page; change that in the Query Loop's settings.
+
+The post type has no archive, so `/photos/` is an ordinary page. Anything typed into that page's own content doesn't show, because the template lists the photos itself.
 
 ### The pirate
 

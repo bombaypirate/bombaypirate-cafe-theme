@@ -18,7 +18,8 @@ Or zip that folder and upload it under Appearance › Themes › Add New › Upl
 
 1. **Front page**: nothing to do. The café shows on the homepage whatever is set in Settings › Reading.
 2. **Contact**: edit the Get in touch page and choose the **Contact** template. The form already on the page sits on the order slip.
-3. **Archive** and **About**: pages with the slugs `archive` and `about` pick up their templates by themselves.
+3. **Archive**, **About** and **Photos**: pages with the slugs `archive`, `about` and `photos` pick up their templates by themselves.
+   The pinboard shows entries from the site's own `photos` post type, using their featured images.
 4. **Menu links** point at `/photos/`, `/about/`, `/get-in-touch/` and `/archive/`. Change them in Appearance › Editor.
 
 ## Edit the café
