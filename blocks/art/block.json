@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sunflower-cafe/art",
+	"title": "Cafe art",
+	"category": "theme",
+	"icon": "coffee",
+	"description": "A paper drawing from the Sunflower Cafe. Change its lettering and link in the sidebar.",
+	"keywords": [ "cafe", "grinder", "pirate", "illustration" ],
+	"textdomain": "sunflower-cafe",
+	"attributes": {
+		"art": { "type": "string", "default": "grinder" },
+		"lettering": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"decorative": { "type": "boolean", "default": false }
+	},
+	"supports": { "html": false, "anchor": true, "align": true },
+	"styles": [
+		{ "name": "default", "label": "Default", "isDefault": true },
+		{ "name": "open", "label": "Lid open (moka pot)" }
+	],
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 236" aria-hidden="true" focusable="false"><g class="lift">
+<path d="M6 220H206L236 236H30Z" fill="#241A14" opacity=".35"/>
+<path d="M184 6L214 26V222H184Z" fill="#D9BF94"/>
+<path d="M0 0H192V222H0Z" fill="#FFFBF2"/><path d="M0 0H192L0 120Z" fill="#F6EDDC"/>
+<path d="M9 9H183V213H9Z" fill="none" stroke="#A8401C" stroke-width="2"/>
+<text x="96" y="58" text-anchor="middle" style="font:400 44px Caprasimo,Georgia,serif">{{1}}</text>
+<path d="M58 72L70 66L82 72L94 66L106 72L118 66L130 72" fill="none" stroke="#A8401C" stroke-width="2.5"/>
+<g font-size="17"><text x="96" y="100" text-anchor="middle">{{2}}</text><text x="96" y="124" text-anchor="middle">{{3}}</text><text x="96" y="148" text-anchor="middle">{{4}}</text></g>
+<path d="M24 164H168V200H24Z" fill="#A8401C"/><text x="96" y="188" text-anchor="middle" font-size="18" font-weight="600" style="fill:#FFFBF2">{{5}}</text>
+</g></svg>

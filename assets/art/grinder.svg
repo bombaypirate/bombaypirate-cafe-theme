@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 252" aria-hidden="true" focusable="false"><g class="lift"><g class="shake">
+<path d="M0 238H172L196 252H14Z" fill="#241A14" opacity=".35"/>
+<g fill="#4B2F20"><g transform="translate(58 24)"><ellipse class="drop" style="--i:0" rx="9" ry="5.500"/></g><g transform="translate(104 24)"><ellipse class="drop" style="--i:1" rx="9" ry="5.500"/></g><g transform="translate(74 24)"><ellipse class="drop" style="--i:2" rx="9" ry="5.500"/></g><g transform="translate(118 24)"><ellipse class="drop" style="--i:3" rx="9" ry="5.500"/></g><g transform="translate(66 24)"><ellipse class="drop" style="--i:4" rx="9" ry="5.500"/></g></g><g class="crank"><path d="M85 24V6H150V-8" fill="none" stroke="#241A14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M138 -34H162L158 -8H142Z" fill="#A8401C"/><path d="M150 -34H162L158 -8H150Z" fill="#6B2E3E"/></g>
+<path d="M32 62Q40 22 85 22T138 62Z" fill="#F6EDDC"/><path d="M85 22Q130 22 138 62H100Z" fill="#D9BF94"/>
+<path d="M28 62H142L118 104H52Z" fill="#C98A2B"/><path d="M96 62H142L118 104H90Z" fill="#9C6718"/>
+<g class="hop" fill="#4B2F20"><ellipse cx="60" cy="57" rx="8" ry="5" transform="rotate(-20 60 57)"/><ellipse cx="78" cy="53" rx="8" ry="5" transform="rotate(25 78 53)"/><ellipse cx="96" cy="57" rx="8" ry="5" transform="rotate(-8 96 57)"/></g>
+<path d="M10 104H160V116H10Z" fill="#8C5F42"/><path d="M18 116H152V228H18Z" fill="#A8401C"/><path d="M108 116H152V228H86Z" fill="#8A3215"/><path d="M4 228H166V242H4Z" fill="#6B452E"/>
+<path d="M34 164H136V214H34Z" fill="#241A14"/>
+<g class="drawer"><path class="heap" d="M44 168Q66 148 86 154T128 168Z" fill="#3A2216"/><path d="M36 166H134V212H36Z" fill="#E59C84"/><path d="M104 166H134V212H88Z" fill="#CF7F66"/><circle cx="85" cy="189" r="7" fill="#F6EDDC"/><circle cx="87" cy="191" r="4" fill="#D9BF94"/></g>
+<text x="85" y="147" text-anchor="middle" font-size="22" class="hand" style="fill:#F6EDDC">{{1}}</text>
+</g><g fill="#D9BF94"><circle class="puff" style="--i:0;--x:-34px" cx="24" cy="196" r="15"/><circle class="puff" style="--i:1;--x:34px" cx="146" cy="196" r="15"/><circle class="puff" style="--i:2;--x:-14px" cx="52" cy="196" r="15"/><circle class="puff" style="--i:3;--x:16px" cx="120" cy="196" r="15"/></g></g></svg>

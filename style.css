@@ -1,0 +1,260 @@
+/*
+Theme Name: sunflower-cafe
+Theme URI: https://github.com/bombaypirate/sunflower-cafe-theme
+Author: Aditya Kane
+Author URI: https://bombaypirate.com
+Description: A folded-paper block theme for bombaypirate.com. The front page is the Sunflower Cafe, a barista station you can poke at: grind the grinder for categories, open the moka pot for About and Contact, tap the mugs for profile links. A pirate in a paper boat sails across every page as you scroll.
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sunflower-cafe
+Tags: blog, full-site-editing, block-patterns, block-styles, custom-colors, editor-style
+*/
+
+/* Colours, fonts and sizes live in theme.json. This file holds only what
+   theme.json can't do: folds, the café scene, and the animations. */
+
+/* ---------- 1. Basics ---------- */
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+:where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--wp--preset--color--rust); outline-offset: 3px; border-radius: 2px; }
+.has-rust-background-color :where(a, button):focus-visible,
+.has-plum-background-color :where(a, button):focus-visible,
+.has-ink-background-color :where(a, button):focus-visible { outline-color: var(--wp--preset--color--sun); }
+.site-page { min-height: 100svh; margin-block: 0; overflow: clip; }
+.wp-site-blocks > * { margin-block: 0; }
+.wp-block-post-title a, .site-head .wp-block-site-title a { text-decoration: none; }
+.site-head .wp-block-navigation-item__content { min-height: 44px; display: flex; align-items: center; }
+.site-head .wp-block-navigation-item__content:hover,
+.site-head .current-menu-item > .wp-block-navigation-item__content { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* buttons: one folded corner */
+.wp-block-button__link, .wp-element-button, .wp-block-post-content :is(button, input)[type="submit"] { clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%); }
+
+/* ---------- 2. Paper (block styles) ---------- */
+.is-style-folded-sheet { --fold: 40px; position: relative; clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%); }
+.wp-block-group.is-style-folded-sheet:not(.has-background, .menu-sheet) { background-color: var(--wp--preset--color--white); }
+.is-style-folded-sheet::after { content: ""; position: absolute; inset: 0 0 auto auto; width: var(--fold); height: var(--fold); background: linear-gradient(45deg, #c2a677 50%, transparent 50%); }
+.is-style-ledger > li + li, .wp-block-group.is-style-ledger > * + * { border-top: 2px dotted var(--wp--preset--color--kraft); }
+
+/* the menu on the front page: two columns with a crease down the middle */
+.menu-sheet { background: linear-gradient(90deg, var(--wp--preset--color--white) 0 49%, #eadfc9 50%, var(--wp--preset--color--cream) 51%); }
+.menu-list.wp-block-post-template { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(36px, 8vw, 100px); }
+.menu-list > li { margin: 0; padding-block: 20px; border-top: 2px dotted var(--wp--preset--color--kraft); }
+.wp-block-post-title a:hover { color: var(--wp--preset--color--rust); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.wp-block-post-excerpt__excerpt { margin: 0; }
+.post-meta a { text-decoration: none; }
+.post-meta a:hover { text-decoration: underline; }
+@media (max-width: 781px) {
+	.menu-sheet { background: var(--wp--preset--color--white); }
+	.menu-list.wp-block-post-template { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* categories and years as paper chips */
+.chips.wp-block-categories, .chips.wp-block-archives { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 12px 0 0; padding: 0; }
+.chips a { display: flex; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--wp--preset--color--white); color: var(--wp--preset--color--ink); text-decoration: none; }
+.chips a:hover { background: var(--wp--preset--color--sun); }
+.chips .current-cat > a { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--cream); }
+
+/* profile links: WordPress's Social Icons block with its labels on */
+.paper-links.wp-block-social-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; font-size: 24px; }
+.paper-links.wp-block-social-links .wp-social-link { border-radius: 0; background: var(--wp--preset--color--white); color: var(--wp--preset--color--ink); transition: transform .2s; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 0 100%); }
+.paper-links.wp-block-social-links .wp-social-link:hover { transform: scale(1.04); background: var(--wp--preset--color--sun); }
+.paper-links.wp-block-social-links .wp-social-link :is(a, button) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 16px; color: inherit; fill: currentColor; text-decoration: none; }
+.paper-links.wp-block-social-links .wp-block-social-link-label { margin: 0; font-family: var(--wp--preset--font-family--caprasimo); font-size: 16px; }
+
+/* form fields inside page content (Jetpack, Contact Form 7, comments) */
+:is(.wp-block-post-content, .wp-block-comments) :is(input:not([type="submit"], [type="checkbox"], [type="radio"], [type="hidden"]), textarea, select),
+.wp-block-search__input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--wp--preset--color--ink); background: var(--wp--preset--color--cream); border: 0; border-bottom: 3px solid var(--wp--preset--color--brown); border-radius: 0; }
+:is(.wp-block-post-content, .wp-block-comments) textarea { min-height: 150px; resize: vertical; }
+
+/* contact page slip and the About page's pot */
+.order-slip { clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%); }
+.about-pot { max-width: 300px; margin-inline: auto; padding-top: 110px; }
+.about-pot svg path[fill="#A8401C"] { fill: var(--wp--preset--color--sun); }
+.about-pot svg text { fill: var(--wp--preset--color--ink) !important; font-size: 36px !important; translate: 0 15px; }
+@media (max-width: 781px) {
+	.about-pot { max-width: 180px; padding-top: 70px; }
+	.archive-columns > :last-child { order: -1; }
+}
+
+.wp-block-comments :is(input:not([type="submit"], [type="checkbox"]), textarea) { background: var(--wp--preset--color--white); }
+
+/* ---------- 3. Café scene ----------
+   The stage is a 1200 × 700 drawing (400 × 720 on phones). Everything in it
+   is placed in percentages, so it scales as one picture. */
+.cafe-scene { position: relative; overflow: clip; margin-block: 0; background-image: linear-gradient(103deg, #f4bc47 0 22%, transparent 22.1% 47%, #f3b73d 47.1% 83%, #eca725 83.1%); }
+.cafe-scene .site-head { position: relative; z-index: 2; }
+.cafe-stage { position: relative; width: min(100%, max(820px, calc((100svh - 70px) * 1.7143)), 1400px); max-width: none; aspect-ratio: 1200 / 700; margin: 0 auto !important; padding: 0; }
+.cafe-stage > *, .cafe-stage .cafe-item > * { margin: 0; }
+.cafe-stage::before, .cafe-stage::after { content: ""; position: absolute; left: -100vw; width: 300vw; }
+.cafe-stage::before { top: 72.1%; height: 8.3%; background: linear-gradient(#8c5f42 0 7px, #6b452e 7px); }
+.cafe-stage::after { top: 80.3%; bottom: -40px; background: linear-gradient(#1b120d 0 12px, transparent 12px), repeating-linear-gradient(90deg, #2e2018 0 137px, #1b120d 137px 140px); }
+
+/* drawings */
+.sfc-art { display: block; }
+.sfc-art__face { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: none; clip-path: none; }
+a.sfc-art__face, button.sfc-art__face { cursor: pointer; }
+.sfc-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sfc-art text { font-family: var(--wp--preset--font-family--literata); fill: #241a14; }
+.sfc-art .hand { font-family: var(--wp--preset--font-family--caveat-brush); }
+.sfc-art .lift { transition: transform .2s; }
+:is(a, button).sfc-art__face:is(:hover, :focus-visible) .lift { transform: translateY(-8px); }
+
+.cafe-stage .sfc-art { position: absolute; z-index: 1; }
+.cafe-stage .sfc-art--boat { left: 10.8%; top: 0; width: 21%; }
+.cafe-stage .sfc-art--board { left: 58.7%; top: 4.9%; width: 39.2%; }
+.cafe-stage .sfc-art--grinder { left: 5.8%; top: 40.3%; width: 16.3%; }
+.cafe-stage .sfc-art--menu { left: 29.7%; top: 43.1%; width: 19.7%; }
+.cafe-stage .sfc-art--mugs { left: 57.5%; top: 61.1%; width: 19.7%; }
+.cafe-stage .sfc-art--moka { left: 77.1%; top: 37.4%; width: 17.2%; }
+.cafe-tagline { position: absolute; z-index: 1; left: 40.5%; top: 12%; width: 16.5%; }
+.cafe-ticket { position: absolute; z-index: 1; left: 50%; top: 84%; transform: translateX(-50%); width: min(380px, 88%); padding: 12px 20px; text-align: center; background: var(--wp--preset--color--cream); --z: 10px; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 17%, 100% 34%, calc(100% - 6px) 51%, 100% 68%, calc(100% - 6px) 84%, 100% 100%, 0 100%, 6px 84%, 0 68%, 6px 51%, 0 34%, 6px 17%); }
+
+/* dimmed room while something is open */
+.cafe-veil { position: absolute; inset: 0; z-index: 3; background: #241a14; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.cafe-scene.has-open .cafe-veil { opacity: .66; visibility: visible; }
+.cafe-item.is-open .sfc-art { z-index: 4; }
+.cafe-scene.has-open .cafe-ticket { z-index: 4; }
+
+/* floating slips */
+.cafe-slips { position: absolute; z-index: 5; width: 230px; }
+.cafe-slips.wp-block-group { margin: 0; }
+.cafe-slips__title { display: flex; align-items: center; min-height: 48px; margin: 0; padding-right: 54px; color: var(--wp--preset--color--white); }
+.cafe-slips .wp-block-buttons, .cafe-slips .paper-links.wp-block-social-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
+.cafe-slips .wp-block-button { width: 100%; animation: cafe-bob 2.8s ease-in-out infinite alternate; }
+.cafe-slips .wp-social-link { width: 100%; }
+.cafe-slips :is(.wp-block-button, .wp-social-link):nth-child(even) { animation-delay: -1.3s; rotate: 1.2deg; }
+.cafe-slips :is(.wp-block-button, .wp-social-link):nth-child(odd) { rotate: -1.2deg; }
+.cafe-slips .wp-block-button__link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 8px 14px; font-family: var(--wp--preset--font-family--caprasimo); font-weight: 400; transition: scale .2s; }
+.cafe-slips .wp-block-button__link:is(:hover, :focus-visible) { scale: 1.06; }
+.cafe-slips__close { position: absolute; top: 2px; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--wp--preset--color--rust); color: var(--wp--preset--color--white); font: 400 24px/1 sans-serif; cursor: pointer; clip-path: none; }
+.cafe-item--grinder .cafe-slips { left: 23.7%; top: 33%; width: 420px; }
+.cafe-item--grinder .cafe-slips .wp-block-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cafe-item--moka .cafe-slips { right: 24.5%; top: 42%; }
+.cafe-item--mugs .cafe-slips { left: 67%; bottom: 41%; width: 470px; translate: -50% 0; }
+.cafe-item--mugs .cafe-slips .paper-links.wp-block-social-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* closed by default; without JavaScript, hover or keyboard focus opens them */
+.cafe-slips { opacity: 0; visibility: hidden; transform: scale(.4) rotate(-8deg); transform-origin: 0 60%; transition: opacity .25s, visibility .25s, transform .6s cubic-bezier(.3, 1.35, .5, 1); }
+.cafe-item--moka .cafe-slips { transform-origin: 110% 40%; }
+.cafe-item--mugs .cafe-slips { transform-origin: 50% 120%; }
+.cafe-item.is-open .cafe-slips,
+html:not(.cafe-js) .cafe-item:is(:hover, :focus-within) .cafe-slips { opacity: 1; visibility: visible; transform: none; }
+@keyframes cafe-bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+/* 404: the same counter with a broken machine on it */
+.lost-scene { position: relative; overflow: clip; background-image: linear-gradient(103deg, #82aaa4 0 22%, transparent 22.1% 47%, #82aaa4 47.1% 83%, #6c9790 83.1%); }
+.lost-stage { aspect-ratio: 1200 / 540; width: min(100%, max(820px, calc((100svh - 330px) * 2.2222)), 1400px); }
+.lost-stage::before { top: 70.4%; height: 10.8%; }
+.lost-stage::after { top: 81.1%; bottom: -100vh; }
+.lost-stage .sfc-art--grinder { left: 4.7%; top: 28.9%; }
+.lost-stage .sfc-art--espresso { left: 62.7%; top: 18.9%; width: 35%; }
+.lost-stage .cafe-item--grinder .cafe-slips { left: 23%; top: 20%; }
+.lost-stage .cafe-slips__title { color: var(--wp--preset--color--ink); }
+
+@media (max-width: 820px) {
+	.cafe-stage { width: min(100%, 560px); aspect-ratio: 400 / 720; }
+	.cafe-stage::before { top: 74.4%; height: 16.6%; }
+	.cafe-stage::after { top: 91%; }
+	.cafe-stage .sfc-art--boat { left: 13.5%; width: 39%; }
+	.cafe-stage .sfc-art--board { left: 7%; top: 22%; width: 91.6%; }
+	.cafe-stage .sfc-art--grinder { left: 1%; top: 55.3%; width: 32.3%; }
+	.cafe-stage .sfc-art--menu { left: 33%; top: 54%; width: 40%; }
+	.cafe-stage .sfc-art--moka { left: 67%; top: 52.8%; width: 33.7%; }
+	.cafe-stage .sfc-art--mugs { left: 20.5%; top: 79.7%; width: 59%; }
+	.cafe-tagline { left: 65%; top: 1%; width: 34%; line-height: 1.45; }
+	.cafe-ticket { top: 92.5%; }
+	.cafe-stage .cafe-slips { width: min(290px, 92%); }
+	.cafe-stage .cafe-item .cafe-slips :is(.wp-block-buttons, .paper-links.wp-block-social-links) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	.cafe-stage .cafe-item--grinder .cafe-slips { left: 36%; top: 12%; width: min(240px, 62%); }
+	.cafe-stage .cafe-item--moka .cafe-slips { right: 34%; top: 56%; width: min(230px, 58%); }
+	.cafe-stage .cafe-item--mugs .cafe-slips { left: 50%; bottom: 23%; }
+	.lost-stage { aspect-ratio: 400 / 560; }
+	.lost-stage::before { top: 84%; height: 8%; }
+	.lost-stage::after { top: 92%; }
+	.lost-stage .sfc-art--grinder { left: 1%; top: 59.5%; width: 29.4%; }
+	.lost-stage .sfc-art--espresso { left: 30.5%; top: 51.4%; width: 75.6%; }
+	.lost-stage .cafe-item--grinder .cafe-slips { left: 4%; top: 0; width: 92%; }
+	.cafe-stage.lost-stage .cafe-item--grinder .cafe-slips .wp-block-buttons.wp-block-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+/* ---------- 4. Animations ---------- */
+.sfc-art .rock { transform-box: fill-box; transform-origin: 50% 90%; animation: sfc-rock 3.4s ease-in-out infinite; }
+@keyframes sfc-rock { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* wall boat: a sunflower where the pirate's flag would be */
+.sfc-art--boat .pop { transform-origin: 74px 26px; transform: translateY(30px) scale(.15) rotate(-70deg); opacity: 0; transition: transform .8s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+.sfc-art--boat :is([aria-pressed="true"], :hover, :focus-visible) .pop { transform: none; opacity: 1; }
+
+/* grinder */
+@keyframes sfc-shake { 0%, 100% { transform: none; } 50% { transform: translateX(1.6px); } }
+.is-grinding .shake { animation: sfc-shake .12s linear infinite; }
+.sfc-art .drop { opacity: 0; }
+.is-grinding .drop { animation: sfc-drop .5s ease-in calc(var(--i) * .13s) 2 both; }
+@keyframes sfc-drop { 0% { transform: translateY(-105px); opacity: 0; } 15%, 90% { opacity: 1; } 100% { transform: translateY(38px) rotate(150deg); opacity: 0; } }
+.is-grinding .hop ellipse { animation: sfc-hop .22s ease-in-out infinite alternate; }
+.is-grinding .hop ellipse:nth-child(2) { animation-delay: -.1s; }
+@keyframes sfc-hop { to { translate: 0 -9px; } }
+.sfc-art .puff { opacity: 0; transform-box: fill-box; transform-origin: 50%; }
+.is-grinding .puff { animation: sfc-puff .9s ease-out calc(.5s + var(--i) * .24s) 2; }
+@keyframes sfc-puff { 0% { transform: scale(.2); opacity: .9; } 100% { transform: translate(var(--x), -46px) scale(1.5); opacity: 0; } }
+.sfc-art .drawer { transition: transform .35s; }
+.sfc-art .heap { opacity: 0; transition: opacity .2s; }
+.is-open .drawer { transform: translateY(9px); }
+.is-open .heap { opacity: 1; }
+
+/* moka pot */
+.sfc-art .steam { pointer-events: none; }
+.sfc-art .steam path { animation: sfc-steam 2.6s ease-in-out infinite alternate; }
+@keyframes sfc-steam { from { transform: translate(-2px, 3px); } to { transform: translate(3px, -5px); } }
+.is-rumbling .shake { animation: sfc-shake .1s linear infinite; }
+.sfc-art .lid { transform-origin: 150px 52px; transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+.is-brewing .lid, .is-style-open .lid { transform: rotate(74deg); }
+.sfc-art .plume { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.is-brewing .plume, .is-style-open .plume { opacity: 1; transition-delay: .25s; }
+.sfc-art .plume circle { transform-box: fill-box; transform-origin: 50%; animation: sfc-plume 2.6s ease-out calc(var(--i) * -.37s) infinite; }
+@keyframes sfc-plume { 0% { transform: scale(.25); opacity: 0; } 15% { opacity: .85; } 100% { transform: translate(var(--x), -150px) scale(1.7); opacity: 0; } }
+
+/* mugs */
+.sfc-art--mugs :is(.coffee, .steam) { opacity: 0; transition: opacity .6s; }
+.is-poured :is(.coffee, .steam) { opacity: 1; }
+.is-poured .steam { transition-delay: .4s; }
+
+/* broken espresso machine */
+.sfc-art .coil { fill: none; stroke-width: 7; stroke-linecap: round; transform-origin: 0 0; animation: sfc-coil .34s ease-in-out calc(var(--i) * -.045s) infinite alternate; }
+.sfc-art .coil path[fill] { stroke: none; }
+@keyframes sfc-coil { from { transform: rotate(-5.5deg); } to { transform: rotate(5.5deg); } }
+.sfc-art .sprg { transform: scale(1.25); }
+.sfc-art .boing { animation: sfc-boing .9s ease-in-out infinite alternate; }
+@keyframes sfc-boing { from { transform: scaleY(.86); } to { transform: scaleY(1.1); } }
+.sfc-art .judder { animation: sfc-judder 2.8s linear infinite; }
+@keyframes sfc-judder { 0%, 62%, 100% { transform: none; } 66%, 74%, 82%, 90% { transform: translateX(-2.5px) rotate(-.3deg); } 70%, 78%, 86%, 94% { transform: translateX(2.5px) rotate(.3deg); } }
+.sfc-art .dangle { transform-origin: 118px 158px; animation: sfc-dangle 1.5s ease-in-out infinite alternate; }
+@keyframes sfc-dangle { from { transform: rotate(14deg); } to { transform: rotate(27deg); } }
+.sfc-art .needle { transform-origin: 70px 96px; animation: sfc-needle .5s ease-in-out infinite alternate; }
+@keyframes sfc-needle { from { transform: rotate(38deg); } to { transform: rotate(66deg); } }
+.sfc-art .drip { animation: sfc-drip 1.9s ease-in infinite; }
+@keyframes sfc-drip { 0% { transform: none; opacity: 0; } 15%, 75% { opacity: 1; } 75% { transform: translateY(70px); } 80%, 100% { transform: translateY(74px); opacity: 0; } }
+.sfc-art .note { transform-origin: 200px 150px; animation: sfc-flap 2.8s ease-in-out infinite alternate; }
+@keyframes sfc-flap { from { transform: rotate(-6deg); } to { transform: rotate(-3deg); } }
+
+/* ---------- 5. Pirate boat, along the bottom of every page ---------- */
+.sfc-art--pirate { --boat: clamp(88px, 9vw, 122px); position: fixed; inset: auto 0 0; z-index: 50; max-width: none; height: 0; margin: 0 !important; pointer-events: none; }
+.sfc-sea__wave { position: absolute; left: 0; bottom: 0; width: 100%; height: 9px; background: var(--wp--preset--color--kraft); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 0 / 18px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 0 / 18px 100%; }
+.sfc-sea__done { width: 0; background: var(--wp--preset--color--rust); }
+.sfc-sea__boat { position: absolute; left: 0; bottom: 3px; width: var(--boat); }
+.sfc-sea__boat .flag { transform: translateY(34px); opacity: 0; transition: transform .9s cubic-bezier(.3, 1.3, .5, 1), opacity .25s; }
+.is-halfway .flag { transform: none; opacity: 1; }
+.sfc-sea__say { position: absolute; left: 0; bottom: calc(var(--boat) * 1.06); width: max-content; max-width: 210px; padding: 8px 14px; background: var(--wp--preset--color--white); border: 2px solid var(--wp--preset--color--ink); color: var(--wp--preset--color--ink); font-family: var(--wp--preset--font-family--caveat-brush); font-size: 16px; line-height: 1.2; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.sfc-sea__say::after { content: ""; position: absolute; bottom: -8px; left: var(--tail, 24px); width: 12px; height: 12px; background: inherit; border: solid var(--wp--preset--color--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.is-talking .sfc-sea__say { opacity: 1; visibility: visible; transition-delay: .5s; }
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}

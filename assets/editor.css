@@ -1,0 +1,20 @@
+/* Site Editor only. */
+
+/* the art block's preview repeats its wrapper: place the outer one only */
+.sfc-art .sfc-art { position: static !important; width: 100% !important; }
+.sfc-art .sfc-art__face { pointer-events: none; }
+
+/* slips stay tucked away until their object, or anything in it, is selected */
+.cafe-item:is(.is-selected, .has-child-selected) .cafe-slips { opacity: 1; visibility: visible; transform: none; }
+.cafe-item:is(.is-selected, .has-child-selected) .cafe-slips__title { background: var(--wp--preset--color--ink); color: var(--wp--preset--color--white); padding-left: 12px; }
+
+/* the pirate sits still in the footer */
+.sfc-art--pirate { position: relative; inset: auto; height: auto; min-height: 120px; }
+.sfc-art--pirate .sfc-art--pirate { position: relative !important; }
+.sfc-art--pirate .sfc-sea__say { opacity: 1; visibility: visible; left: 130px; bottom: 50px; }
+.sfc-art--pirate .flag { transform: none; opacity: 1; }
+.site-page { min-height: 0; }
+.wp-block-template-part { margin-block: 0; }
+
+/* the editor makes every block position: relative; café objects are placed from the stage instead */
+.cafe-stage .cafe-item.cafe-item { position: static; }
