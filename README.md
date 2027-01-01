@@ -2,7 +2,9 @@
 
 ![The front page: a yellow café wall with a paper boat marked Cafe and a board of photos. On the counter are a hand grinder, a menu card, three mugs and a moka pot.](screenshot.png)
 
-A folded-paper WordPress block theme made for [bombaypirate.com](https://bombaypirate.com). The front page is a small café, and the way around the blog is to poke at the counter.
+BombayPirate Cafe is a playful, folded-paper theme built around a small café counter, created for Aditya's blog, [bombaypirate.com](https://bombaypirate.com). It's a fully working block theme, and every template can be edited in the WordPress Site Editor.
+
+The front page is the café, and you find your way around by tapping things on the counter.
 
 - **Grinder:** turns, then floats up links to categories.
 - **Menu card:** takes you to the ten latest posts.
