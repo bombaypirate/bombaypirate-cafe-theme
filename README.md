@@ -9,7 +9,7 @@ See [design.md](design.md) for the design system.
 Put the theme in `wp-content/themes/sunflower-cafe`. The folder must be called `sunflower-cafe`, so clone it like this:
 
 ```
-git clone https://github.com/bombaypirate/sunflower-cafe-theme.git sunflower-cafe
+git clone https://github.com/bombaypirate/bombaypirate-cafe-theme.git sunflower-cafe
 ```
 
 Or zip that folder and upload it under Appearance › Themes › Add New › Upload.
@@ -21,6 +21,15 @@ Or zip that folder and upload it under Appearance › Themes › Add New › Upl
 3. **Archive**, **About** and **Photos**: pages with the slugs `archive`, `about` and `photos` pick up their templates by themselves.
    The pinboard shows entries from the site's own `photos` post type, using their featured images.
 4. **Menu links** point at `/photos/`, `/about/`, `/get-in-touch/` and `/archive/`. Change them in Appearance › Editor.
+
+## Using it on your own site
+
+This theme was made for one blog, so a few things are personal to it. Change these in the Site Editor, or in `patterns/` before you install:
+
+- **Profile links**: `cafe.php` and `elsewhere.php`
+- **Name in the footer**: `footer.php`
+- **Grinder categories**: `grinder.php`. Each links to a category by its slug.
+- **Photo pinboard**: needs a post type with the slug `photos`, which the theme doesn't register.
 
 ## Edit the café
 
@@ -45,4 +54,4 @@ assets/           drawings, fonts, script
 
 ## Licence
 
-GPLv2 or later. Drawings were made for this theme. Caprasimo, Caveat Brush and Literata are under the SIL Open Font License 1.1, with licence texts in `assets/fonts`.
+GPLv2 or later, see [LICENSE](LICENSE). Drawings were made for this theme. Caprasimo, Caveat Brush and Literata are under the SIL Open Font License 1.1, with licence texts in `assets/fonts`.
