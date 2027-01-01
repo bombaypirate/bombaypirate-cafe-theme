@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Photo navigation
- * Slug: sunflower-cafe/photo-links
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/photo-links
+ * Categories: bombaypirate-cafe-theme
  * Inserter: no
  */
 ?>

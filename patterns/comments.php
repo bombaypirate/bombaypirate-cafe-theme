@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Comments
- * Slug: sunflower-cafe/comments
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/comments
+ * Categories: bombaypirate-cafe-theme
  * Inserter: no
  */
 ?>

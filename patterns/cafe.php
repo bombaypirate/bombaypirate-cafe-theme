@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Sunflower Cafe counter
- * Slug: sunflower-cafe/cafe
- * Categories: sunflower-cafe
+ * Title: BombayPirate Cafe counter
+ * Slug: bombaypirate-cafe-theme/cafe
+ * Categories: bombaypirate-cafe-theme
  * Description: The interactive barista station.
  */
 ?>
@@ -10,20 +10,20 @@
 <section class="wp-block-group cafe-scene has-sun-background-color has-background"><!-- wp:template-part {"slug":"header-home","tagName":"header"} /-->
 
 <!-- wp:group {"className":"cafe-stage","layout":{"type":"default"}} -->
-<div class="wp-block-group cafe-stage"><!-- wp:sunflower-cafe/art {"art":"boat"} /-->
+<div class="wp-block-group cafe-stage"><!-- wp:bombaypirate-cafe-theme/art {"art":"boat"} /-->
 
 <!-- wp:paragraph {"className":"cafe-tagline"} -->
 <p class="cafe-tagline">Open source, WordPress, books, films and cities. Pull up a chair.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:sunflower-cafe/art {"art":"board","url":"<?php echo esc_url( home_url( '/photos/' ) ); ?>"} /-->
+<!-- wp:bombaypirate-cafe-theme/art {"art":"board","url":"<?php echo esc_url( home_url( '/photos/' ) ); ?>"} /-->
 
-<!-- wp:pattern {"slug":"sunflower-cafe/grinder"} /-->
+<!-- wp:pattern {"slug":"bombaypirate-cafe-theme/grinder"} /-->
 
-<!-- wp:sunflower-cafe/art {"art":"menu","url":"<?php echo esc_url( home_url( '/#blog' ) ); ?>"} /-->
+<!-- wp:bombaypirate-cafe-theme/art {"art":"menu","url":"<?php echo esc_url( home_url( '/#blog' ) ); ?>"} /-->
 
 <!-- wp:group {"className":"cafe-item cafe-item--mugs","layout":{"type":"default"}} -->
-<div class="wp-block-group cafe-item cafe-item--mugs"><!-- wp:sunflower-cafe/art {"art":"mugs"} /-->
+<div class="wp-block-group cafe-item cafe-item--mugs"><!-- wp:bombaypirate-cafe-theme/art {"art":"mugs"} /-->
 
 <!-- wp:group {"className":"cafe-slips","layout":{"type":"default"}} -->
 <div class="wp-block-group cafe-slips"><!-- wp:paragraph {"className":"cafe-slips__title","fontFamily":"caveat-brush","fontSize":"large"} -->
@@ -43,7 +43,7 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"cafe-item cafe-item--moka","layout":{"type":"default"}} -->
-<div class="wp-block-group cafe-item cafe-item--moka"><!-- wp:sunflower-cafe/art {"art":"moka"} /-->
+<div class="wp-block-group cafe-item cafe-item--moka"><!-- wp:bombaypirate-cafe-theme/art {"art":"moka"} /-->
 
 <!-- wp:group {"className":"cafe-slips","layout":{"type":"default"}} -->
 <div class="wp-block-group cafe-slips"><!-- wp:paragraph {"className":"cafe-slips__title","fontFamily":"caveat-brush","fontSize":"large"} -->

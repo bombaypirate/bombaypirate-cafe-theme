@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Photo pinboard
- * Slug: sunflower-cafe/pinboard
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/pinboard
+ * Categories: bombaypirate-cafe-theme
  * Description: Every entry in the Photos post type, pinned to the board.
  */
 ?>

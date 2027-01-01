@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Full archive, for a page
- * Slug: sunflower-cafe/archive-page
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/archive-page
+ * Categories: bombaypirate-cafe-theme
  * Description: Lists every post, thirty at a time, on an ordinary page.
  */
 ?>

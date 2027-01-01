@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Today’s menu, ten latest posts
- * Slug: sunflower-cafe/todays-menu
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/todays-menu
+ * Categories: bombaypirate-cafe-theme
  */
 ?>
 <!-- wp:group {"tagName":"main","backgroundColor":"plum","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->

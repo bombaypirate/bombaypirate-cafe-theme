@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Find me elsewhere
- * Slug: sunflower-cafe/elsewhere
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/elsewhere
+ * Categories: bombaypirate-cafe-theme
  */
 ?>
 <!-- wp:heading -->

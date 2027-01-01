@@ -1,4 +1,4 @@
-# sunflower-cafe: design
+# BombayPirate Cafe Theme: design
 
 A folded-paper theme for bombaypirate.com. The blog is a small café: you don't read a menu bar, you poke at the counter.
 
@@ -77,7 +77,7 @@ Parts: `header`, `header-home` (same, but the site title is the H1) and `footer`
 
 ### Cafe art block
 
-`sunflower-cafe/art` prints one drawing from `assets/art`. In the sidebar you can change the drawing, its lettering (one line each), its link and its screen-reader description.
+`bombaypirate-cafe-theme/art` prints one drawing from `assets/art`. In the sidebar you can change the drawing, its lettering (one line each), its link and its screen-reader description.
 
 Drawings: `grinder`, `menu`, `mugs`, `moka`, `board`, `boat`, `espresso`, `pirate`.
 

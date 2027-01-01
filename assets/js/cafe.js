@@ -2,7 +2,7 @@
 ( function () {
 	const root = document.documentElement;
 	root.classList.add( 'cafe-js' );
-	const words = window.sunflowerCafe || { close: 'Close' };
+	const words = window.bombaypirateCafe || { close: 'Close' };
 
 	/* ---------- Counter: each .cafe-item is one drawing plus the slips it opens ---------- */
 	let busy = false;

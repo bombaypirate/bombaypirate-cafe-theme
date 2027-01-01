@@ -6,17 +6,17 @@
 	const { PanelBody, SelectControl, TextControl, TextareaControl, ToggleControl } = wp.components;
 
 	const arts = [
-		[ 'grinder', __( 'Hand grinder', 'sunflower-cafe' ) ],
-		[ 'menu', __( 'Menu card', 'sunflower-cafe' ) ],
-		[ 'mugs', __( 'Three mugs', 'sunflower-cafe' ) ],
-		[ 'moka', __( 'Moka pot', 'sunflower-cafe' ) ],
-		[ 'board', __( 'Photo board', 'sunflower-cafe' ) ],
-		[ 'boat', __( 'Cafe boat', 'sunflower-cafe' ) ],
-		[ 'espresso', __( 'Broken espresso machine', 'sunflower-cafe' ) ],
-		[ 'pirate', __( 'Pirate scroll boat', 'sunflower-cafe' ) ],
+		[ 'grinder', __( 'Hand grinder', 'bombaypirate-cafe-theme' ) ],
+		[ 'menu', __( 'Menu card', 'bombaypirate-cafe-theme' ) ],
+		[ 'mugs', __( 'Three mugs', 'bombaypirate-cafe-theme' ) ],
+		[ 'moka', __( 'Moka pot', 'bombaypirate-cafe-theme' ) ],
+		[ 'board', __( 'Photo board', 'bombaypirate-cafe-theme' ) ],
+		[ 'boat', __( 'Cafe boat', 'bombaypirate-cafe-theme' ) ],
+		[ 'espresso', __( 'Broken espresso machine', 'bombaypirate-cafe-theme' ) ],
+		[ 'pirate', __( 'Pirate scroll boat', 'bombaypirate-cafe-theme' ) ],
 	];
 
-	wp.blocks.registerBlockType( 'sunflower-cafe/art', {
+	wp.blocks.registerBlockType( 'bombaypirate-cafe-theme/art', {
 		edit( { attributes, setAttributes, name } ) {
 			const field = ( key ) => ( {
 				value: attributes[ key ],
@@ -32,31 +32,31 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Drawing', 'sunflower-cafe' ) },
+						{ title: __( 'Drawing', 'bombaypirate-cafe-theme' ) },
 						el( SelectControl, {
-							label: __( 'Drawing', 'sunflower-cafe' ),
+							label: __( 'Drawing', 'bombaypirate-cafe-theme' ),
 							options: arts.map( ( [ value, label ] ) => ( { value, label } ) ),
 							...field( 'art' ),
 						} ),
 						el( TextareaControl, {
-							label: __( 'Lettering', 'sunflower-cafe' ),
-							help: __( 'One line of the drawing per line here. Leave empty for the original words.', 'sunflower-cafe' ),
+							label: __( 'Lettering', 'bombaypirate-cafe-theme' ),
+							help: __( 'One line of the drawing per line here. Leave empty for the original words.', 'bombaypirate-cafe-theme' ),
 							value: attributes.lettering,
 							onChange: ( lettering ) => setAttributes( { lettering } ),
 							__nextHasNoMarginBottom: true,
 						} ),
 						el( TextControl, {
-							label: __( 'Link', 'sunflower-cafe' ),
-							help: __( 'Makes the whole drawing a link. Leave it empty for the grinder, mugs and moka pot, which open their own boxes.', 'sunflower-cafe' ),
+							label: __( 'Link', 'bombaypirate-cafe-theme' ),
+							help: __( 'Makes the whole drawing a link. Leave it empty for the grinder, mugs and moka pot, which open their own boxes.', 'bombaypirate-cafe-theme' ),
 							...field( 'url' ),
 						} ),
 						el( TextControl, {
-							label: __( 'Description for screen readers', 'sunflower-cafe' ),
+							label: __( 'Description for screen readers', 'bombaypirate-cafe-theme' ),
 							...field( 'label' ),
 						} ),
 						el( ToggleControl, {
-							label: __( 'Just a picture', 'sunflower-cafe' ),
-							help: __( 'Turns off clicking.', 'sunflower-cafe' ),
+							label: __( 'Just a picture', 'bombaypirate-cafe-theme' ),
+							help: __( 'Turns off clicking.', 'bombaypirate-cafe-theme' ),
 							checked: attributes.decorative,
 							onChange: ( decorative ) => setAttributes( { decorative } ),
 							__nextHasNoMarginBottom: true,

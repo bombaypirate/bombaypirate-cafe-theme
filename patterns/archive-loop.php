@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Post list, for archive templates
- * Slug: sunflower-cafe/archive-loop
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/archive-loop
+ * Categories: bombaypirate-cafe-theme
  * Inserter: no
  */
 ?>

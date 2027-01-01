@@ -1,4 +1,4 @@
-# sunflower-cafe
+# BombayPirate Cafe Theme
 
 A full-site-editing WordPress theme for [bombaypirate.com](https://bombaypirate.com). Needs WordPress 6.6 or later. There is no build step.
 
@@ -6,13 +6,13 @@ See [design.md](design.md) for the design system.
 
 ## Install
 
-Put the theme in `wp-content/themes/sunflower-cafe`. The folder must be called `sunflower-cafe`, so clone it like this:
+Put the theme in `wp-content/themes/bombaypirate-cafe-theme`. Cloning gives you the right folder name:
 
 ```
-git clone https://github.com/bombaypirate/bombaypirate-cafe-theme.git sunflower-cafe
+git clone https://github.com/bombaypirate/bombaypirate-cafe-theme.git
 ```
 
-Or zip that folder and upload it under Appearance › Themes › Add New › Upload.
+Or zip that folder and upload it under Appearance › Themes › Add New › Upload. GitHub's own "Download ZIP" adds `-main` to the folder name, so rename the folder first.
 
 ## Set up
 

@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Footer with the pirate
- * Slug: sunflower-cafe/footer
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/footer
+ * Categories: bombaypirate-cafe-theme
  * Inserter: no
  */
 ?>
@@ -25,5 +25,5 @@
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->
 
-<!-- wp:sunflower-cafe/art {"art":"pirate"} /--></div>
+<!-- wp:bombaypirate-cafe-theme/art {"art":"pirate"} /--></div>
 <!-- /wp:group -->

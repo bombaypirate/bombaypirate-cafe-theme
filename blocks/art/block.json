@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "sunflower-cafe/art",
+	"name": "bombaypirate-cafe-theme/art",
 	"title": "Cafe art",
 	"category": "theme",
 	"icon": "coffee",
-	"description": "A paper drawing from the Sunflower Cafe. Change its lettering and link in the sidebar.",
+	"description": "A paper drawing from the BombayPirate Cafe. Change its lettering and link in the sidebar.",
 	"keywords": [ "cafe", "grinder", "pirate", "illustration" ],
-	"textdomain": "sunflower-cafe",
+	"textdomain": "bombaypirate-cafe-theme",
 	"attributes": {
 		"art": { "type": "string", "default": "grinder" },
 		"lettering": { "type": "string", "default": "" },

@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: 404: broken espresso machine
- * Slug: sunflower-cafe/lost
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/lost
+ * Categories: bombaypirate-cafe-theme
  * Inserter: no
  */
 ?>
@@ -30,8 +30,8 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"cafe-stage lost-stage","layout":{"type":"default"}} -->
-<div class="wp-block-group cafe-stage lost-stage"><!-- wp:pattern {"slug":"sunflower-cafe/grinder"} /-->
+<div class="wp-block-group cafe-stage lost-stage"><!-- wp:pattern {"slug":"bombaypirate-cafe-theme/grinder"} /-->
 
-<!-- wp:sunflower-cafe/art {"art":"espresso"} /--></div>
+<!-- wp:bombaypirate-cafe-theme/art {"art":"espresso"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

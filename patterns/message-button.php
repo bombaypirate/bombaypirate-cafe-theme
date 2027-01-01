@@ -1,8 +1,8 @@
 <?php
 /**
  * Title: Send me a message button
- * Slug: sunflower-cafe/message-button
- * Categories: sunflower-cafe
+ * Slug: bombaypirate-cafe-theme/message-button
+ * Categories: bombaypirate-cafe-theme
  */
 ?>
 <!-- wp:buttons -->
