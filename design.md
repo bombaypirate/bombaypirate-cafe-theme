@@ -15,8 +15,8 @@ This file is the reference for anyone, human or AI, changing the theme. `theme.j
 
 | Use | Size | Preset | Typeface |
 | --- | --- | --- | --- |
-| Small text: dates, categories, captions, footer | 14px | `small` | Literata |
-| Paragraphs, links, buttons, form fields | 16px | `medium` | Literata |
+| Small text: dates and categories in lists, captions, footer | 14px | `small` | Literata |
+| Paragraphs, links, buttons, form fields, the date and category on a post | 16px | `medium` | Literata |
 | H3, post titles in lists, site title, quotes | 24px | `large` | Caprasimo |
 | H2 | 32px | `x-large` | Caprasimo |
 | H1, page and post titles | 40px | `xx-large` | Caprasimo |
@@ -62,7 +62,7 @@ Use ink text on cream, white, kraft, sunflower, rose and enamel. Use paper white
 | Blog Home | `home.html` | Kraft | The same list, if a Posts page is set in Settings › Reading |
 | Pages (Single Page) | `page.html` | Cream | Ordinary pages |
 | Single Page, No Title | `page-no-title.html` | Cream | Pages that bring their own heading |
-| Single Posts | `single.html` | Cream | Blog posts |
+| Single Posts | `single.html` | Cream | Blog posts. The featured image isn't shown, so put pictures in the post itself |
 | About | `page-about.html` | Rust, sunflower | A page with the slug `about`, or any page you pick it for |
 | Contact | `page-contact.html` | Sunflower | Any page you pick it for. The form is the page's own content |
 | Photos pinboard | `page-photos.html` | Cork | The page with the slug `photos`. Lists every entry in the Photos post type |
